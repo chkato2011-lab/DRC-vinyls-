@@ -412,6 +412,93 @@ header .nav-backup{margin-left:0;padding:0}
   @supports (-webkit-touch-callout:none){.filter-select,.search-input{font-size:16px}}
 }
 
+/* ══════════ DISC · Fase 2 — Discos ══════════ */
+/* Selector cuadrícula / lista */
+.view-toggle{gap:0}
+.vt-btn{background:var(--card);color:var(--muted);min-width:40px;min-height:38px;padding:.5rem .8rem}
+.vt-btn:first-child{border-radius:999px 0 0 999px}.vt-btn:last-child{border-radius:0 999px 999px 0}
+
+/* Cuadrícula: portada protagonista */
+.disk-grid{grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:1.25rem}
+.disk-card{display:flex;flex-direction:column}
+.disk-cover img{transition:transform .35s}
+@media(hover:hover){.disk-card:hover .disk-cover img{transform:scale(1.04)}}
+.disk-info{flex:1;display:flex;flex-direction:column;padding:.85rem .9rem 1rem}
+.disk-name{font-family:var(--sans);font-weight:700;font-size:.95rem;letter-spacing:0;line-height:1.25;margin-bottom:.15rem;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.disk-artist{font-size:.8rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:.3rem}
+.disk-label{font-size:.62rem;letter-spacing:.06em;margin-bottom:.3rem}
+.disk-meta{margin-top:auto;padding-top:.55rem}
+.disk-card .disco-chk{-webkit-appearance:none;appearance:none;width:24px;height:24px;margin:0;border-radius:50%;background:rgba(0,0,0,.55);border:2px solid rgba(255,255,255,.85);top:.55rem;left:.55rem;transition:background .15s,border-color .15s}
+.disk-card .disco-chk:checked{background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5' fill='none' stroke='black' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/15px no-repeat;border-color:var(--accent)}
+@media(hover:none){.disk-card .disco-chk{display:block}}
+.empty-state{border-radius:12px}
+
+/* Lista (escritorio) */
+.disk-list-name{font-family:var(--sans);font-weight:700;font-size:.95rem;letter-spacing:0;max-width:280px}
+.disk-list-sello{max-width:220px;letter-spacing:.06em}
+.disk-list-thumb{width:56px;height:56px;border-radius:6px}
+.dl-mobile-meta{display:none}
+
+/* Detalle del disco */
+.disk-detail-header{grid-template-columns:240px 1fr}
+.disk-detail-cover{width:240px;height:240px;border:none;border-radius:12px;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+
+@media(max-width:768px){
+  /* Cuadrícula: 2 columnas */
+  .disk-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+  .disk-name{font-size:.88rem}
+  .disk-info{padding:.7rem .75rem .85rem}
+
+  /* Lista: filas compactas, sin desplazamiento horizontal */
+  .disk-list-table,.disk-list-table tbody{display:block;width:100%}
+  .disk-list-table tr{display:grid;grid-template-columns:26px 64px minmax(0,1fr);column-gap:.7rem;align-items:center;padding:.65rem .3rem;border-bottom:1px solid var(--border)}
+  .disk-list-table tr[data-id] td{display:none;border:0;padding:0;background:transparent !important}
+  .disk-list-table tr[data-id] td.dl-chk,.disk-list-table tr[data-id] td.dl-thumb,.disk-list-table tr[data-id] td.dl-main{display:block;width:auto !important}
+  .disk-list-table tr.selected{background:rgba(56,189,248,.07)}
+  .disk-list-table .disco-chk{width:20px;height:20px}
+  .disk-list-thumb{width:64px;height:64px;border-radius:8px}
+  .disk-list-name{max-width:none;white-space:normal;font-size:.95rem;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .disk-list-sello{max-width:none}
+  .dl-mobile-meta{display:block;margin-top:.3rem}
+  .dl-m-artists{font-size:.8rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dl-m-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:.35rem}
+  .dl-m-sub{font-size:.66rem;color:var(--muted);margin-top:.3rem}
+
+  /* Detalle del disco */
+  .back-btn{margin-bottom:1.2rem}
+  .disk-detail-header{grid-template-columns:1fr;gap:1.2rem;margin-bottom:1.6rem}
+  .disk-detail-cover{width:min(72vw,300px);height:auto;aspect-ratio:1;margin:0 auto}
+  .disk-name-big{font-size:2.3rem;letter-spacing:2px}
+  .disk-detail-actions{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+  .disk-detail-actions .btn{width:100%;min-height:44px;display:flex;align-items:center;justify-content:center;text-align:center}
+  .disk-detail-actions .btn-primary{grid-column:1/-1}
+
+  /* Lista de tracks dentro del disco: filas, sin columnas comprimidas */
+  #view-detail .tracks-table{--toff:calc(24px + 30px + 1.2rem)}
+  #view-detail .tracks-table,#view-detail .tracks-table thead,#view-detail .tracks-table tbody{display:block;width:100%}
+  #view-detail .tracks-table thead tr{display:flex;padding:.3rem .5rem;border-bottom:1px solid var(--border)}
+  #view-detail .tracks-table thead th{display:none;border:0;padding:0}
+  #view-detail .tracks-table thead th:first-child{display:block}
+  #view-detail .tracks-table tbody tr{display:flex;flex-wrap:wrap;align-items:center;gap:.3rem .6rem;padding:.7rem .5rem;border-bottom:1px solid var(--border)}
+  #view-detail .tracks-table tbody tr.row-selected{background:rgba(56,189,248,.07)}
+  #view-detail .tracks-table tbody td{border:0;padding:0;background:transparent !important;width:auto !important;min-width:0}
+  #view-detail .tracks-table tbody td:nth-child(1){order:1;flex:0 0 24px}
+  #view-detail .tracks-table tbody td:nth-child(2){order:2;flex:0 0 30px}
+  #view-detail .tracks-table tbody td:nth-child(4){order:3;flex:1 1 0;font-size:.95rem;font-weight:600}
+  #view-detail .tracks-table tbody td:nth-child(3){order:4;flex:0 0 auto}
+  #view-detail .tracks-table tbody td:nth-child(9){order:5;flex:0 0 auto}
+  #view-detail .tracks-table tbody td:nth-child(5){order:6;flex:0 0 100%;padding-left:var(--toff)}
+  #view-detail .tracks-table tbody td:nth-child(6){order:7;margin-left:var(--toff)}
+  #view-detail .tracks-table tbody td:nth-child(7){order:8}
+  #view-detail .tracks-table tbody td:nth-child(8){order:9;margin-left:auto}
+  #view-detail .yt-link{padding:.4rem .7rem;border-radius:8px}
+  #view-detail .tracks-table .btn-sm{min-height:36px;padding:.3rem .7rem}
+}
+
+/* Barras de selección: los botones saltan de línea y siguen el estilo del sistema */
+#disco-batch-bar>div{flex-wrap:wrap}
+#disco-batch-bar,#detail-batch-bar,#batch-bar,#pl-batch-bar{border-radius:12px !important}
+
 </style>
 </head>
 <body>
@@ -578,7 +665,7 @@ header .nav-backup{margin-left:0;padding:0}
       </div>
       <div class="export-wrap">
         <button class="btn" onclick="toggleExportMenu('exp-discos')" data-i18n="btn_export">↓ Exportar</button>
-      <button onclick="randomDisco()" style="background:var(--accent);border:none;color:#fff;font-family:var(--mono);font-size:.65rem;padding:.45rem .8rem;border-radius:2px;cursor:pointer;letter-spacing:1px;font-weight:700">Aleatorio</button>
+      <button class="btn btn-primary" onclick="randomDisco()">Aleatorio</button>
         <div class="export-menu" id="exp-discos">
           <button class="export-item" onclick="exportCSV('discos');closeExportMenus()">CSV — Lista de Discos</button>
           <button class="export-item" onclick="exportCSV('tracks');closeExportMenus()">CSV — Todos los Tracks</button>
@@ -656,7 +743,7 @@ header .nav-backup{margin-left:0;padding:0}
       </select>
       <select class="filter-select" id="ft-destaque" onchange="renderAllTracks()"><option value="" data-i18n="tag_all">Tags: todos</option></select>
       <select class="filter-select" id="ft-sello" onchange="renderAllTracks()"><option value="" data-i18n="label_all">Sello: todos</option></select>
-      <button onclick="randomTrack()" style="background:var(--accent);border:none;color:#fff;font-family:var(--mono);font-size:.65rem;padding:.45rem .8rem;border-radius:2px;cursor:pointer;letter-spacing:1px;font-weight:700">Aleatorio</button>
+      <button class="btn btn-primary" onclick="randomTrack()">Aleatorio</button>
       <div style="position:relative;display:inline-flex;align-items:center">
         <input type="text" class="search-input" id="search-tracks" placeholder="Buscar..." data-i18n-placeholder="search_ph" oninput="renderAllTracks();document.getElementById('clear-tracks').style.display=this.value?'flex':'none'">
         <button id="clear-tracks" onclick="document.getElementById('search-tracks').value='';renderAllTracks();this.style.display='none'" style="display:none;position:absolute;right:6px;width:18px;height:18px;border-radius:50%;background:#cc3300;border:none;color:#fff;font-size:.6rem;cursor:pointer;align-items:center;justify-content:center;font-weight:700">✕</button>
@@ -1492,7 +1579,7 @@ let state = {
   selectedIntensidad:3, coverData:null,
   discogsToken:''
 };
-let discosViewMode='list', pickerMap={}, filteredTracksCache=[], dragSrc=null;
+let discosViewMode=(()=>{try{return localStorage.getItem('disc_view')==='list'?'list':'grid'}catch(e){return 'grid'}})(), pickerMap={}, filteredTracksCache=[], dragSrc=null;
 let trackSort={col:'',dir:1};
 let selectedTracks=new Set(); // for batch add to playlist
 
@@ -1713,6 +1800,7 @@ function updateStats(){
 // =================== DISCOS ===================
 function setDiscosView(mode){
   discosViewMode=mode;
+  try{localStorage.setItem('disc_view',mode)}catch(e){}
   document.getElementById('vt-grid').classList.toggle('active',mode==='grid');
   document.getElementById('vt-list').classList.toggle('active',mode==='list');
   renderDiscos();
@@ -1720,6 +1808,8 @@ function setDiscosView(mode){
 let selectedDiscos = new Set();
 
 function renderDiscos(){
+  document.getElementById('vt-grid')?.classList.toggle('active',discosViewMode==='grid');
+  document.getElementById('vt-list')?.classList.toggle('active',discosViewMode==='list');
   const s=document.getElementById('search-discos').value.toLowerCase();
   const gens=[...new Set(state.discos.map(d=>d.genero).flat().filter(Boolean))].sort();
   const sell=[...new Set(state.discos.map(d=>d.sello).filter(Boolean))].sort();
@@ -1773,14 +1863,19 @@ function renderDiscos(){
       const artists=[...new Set(d.tracks.map(t=>t.artista).filter(Boolean))];
       const gens=Array.isArray(d.genero)?d.genero:[d.genero].filter(Boolean);
       return `<tr class="${selectedDiscos.has(d.id)?'selected':''}" onclick="discoRowClick(event,'${d.id}')" data-id="${d.id}">
-        <td style="width:18px;padding-left:.3rem"><input type="checkbox" class="disco-chk" ${selectedDiscos.has(d.id)?'checked':''} onclick="event.stopPropagation();toggleDiscoSelect('${d.id}',this)" style="accent-color:var(--accent)"></td>
-        <td style="width:46px;padding:4px"><div class="disk-list-thumb">${d.cover?`<img src="${d.cover}" referrerpolicy="no-referrer">`:'<div class="mini-vinyl"></div>'}</div></td>
-        <td><div class="disk-list-name">${d.nombre}</div><div class="disk-list-sello">${d.sello||'—'}</div></td>
-        <td><div class="disk-list-artists">${artists.map(a=>`<span>${a}</span>`).join('')||'<span style="color:var(--muted)">—</span>'}</div></td>
-        <td><div style="display:flex;flex-direction:column;gap:2px">${gens.map(g=>`<span class="tag accent">${g}</span>`).join('')}</div></td>
-        <td style="width:1px"><div style="display:flex;flex-direction:column;gap:2px;align-items:flex-start">${d.codigo?`<span class="tag yellow">${d.codigo}</span>`:''}${d.released?`<span class="tag" style="color:#4a9eff;border-color:#4a9eff;font-weight:600">${d.released}</span>`:''}</div></td>
-        <td class="disk-list-tracks" style="white-space:nowrap">${d.tracks.length}<br><span style="font-size:.55rem">tracks</span></td>
-        <td style="font-family:var(--mono);font-size:.58rem;color:var(--muted);white-space:nowrap">${d.added_at?new Date(d.added_at).toLocaleDateString('es-UY',{day:'2-digit',month:'2-digit',year:'2-digit'}):''}</td>
+        <td class="dl-chk" style="width:18px;padding-left:.3rem"><input type="checkbox" class="disco-chk" ${selectedDiscos.has(d.id)?'checked':''} onclick="event.stopPropagation();toggleDiscoSelect('${d.id}',this)" style="accent-color:var(--accent)"></td>
+        <td class="dl-thumb" style="width:46px;padding:4px"><div class="disk-list-thumb">${d.cover?`<img src="${d.cover}" referrerpolicy="no-referrer">`:'<div class="mini-vinyl"></div>'}</div></td>
+        <td class="dl-main"><div class="disk-list-name">${d.nombre}</div><div class="disk-list-sello">${d.sello||'—'}</div>
+          <div class="dl-mobile-meta">
+            <div class="dl-m-artists">${artists.join(', ')||'—'}</div>
+            <div class="dl-m-tags">${gens.map(g=>`<span class="tag accent">${g}</span>`).join('')}${d.codigo?`<span class="tag yellow">${d.codigo}</span>`:''}${d.released?`<span class="tag" style="color:#4a9eff;border-color:#4a9eff;font-weight:600">${d.released}</span>`:''}</div>
+            <div class="dl-m-sub">${d.tracks.length} tracks${d.added_at?' · '+new Date(d.added_at).toLocaleDateString('es-UY',{day:'2-digit',month:'2-digit',year:'2-digit'}):''}</div>
+          </div></td>
+        <td class="dl-artists"><div class="disk-list-artists">${artists.map(a=>`<span>${a}</span>`).join('')||'<span style="color:var(--muted)">—</span>'}</div></td>
+        <td class="dl-gens"><div style="display:flex;flex-direction:column;gap:2px">${gens.map(g=>`<span class="tag accent">${g}</span>`).join('')}</div></td>
+        <td class="dl-code" style="width:1px"><div style="display:flex;flex-direction:column;gap:2px;align-items:flex-start">${d.codigo?`<span class="tag yellow">${d.codigo}</span>`:''}${d.released?`<span class="tag" style="color:#4a9eff;border-color:#4a9eff;font-weight:600">${d.released}</span>`:''}</div></td>
+        <td class="disk-list-tracks dl-count" style="white-space:nowrap">${d.tracks.length}<br><span style="font-size:.55rem">tracks</span></td>
+        <td class="dl-date" style="font-family:var(--mono);font-size:.58rem;color:var(--muted);white-space:nowrap">${d.added_at?new Date(d.added_at).toLocaleDateString('es-UY',{day:'2-digit',month:'2-digit',year:'2-digit'}):''}</td>
       </tr>`;
     }).join('')}</tbody></table></div>`;
   } else {
@@ -1790,6 +1885,7 @@ function renderDiscos(){
         <div class="disk-cover">${d.cover?`<img src="${d.cover}" referrerpolicy="no-referrer" alt="${d.nombre}">`:'<div class="disk-cover-placeholder"></div>'}</div>
         <div class="disk-info">
           <div class="disk-name">${d.nombre}</div>
+          <div class="disk-artist">${[...new Set(d.tracks.map(t=>t.artista).filter(Boolean))].join(', ')||'—'}</div>
           <div class="disk-label">${d.sello||'—'}${d.codigo?` · <span style="color:var(--accent2)">${d.codigo}</span>`:''}${d.released?` · <span style="color:#4a9eff;font-weight:600">${d.released}</span>`:''}</div>
           ${d.added_at?`<div style="font-family:var(--mono);font-size:.55rem;color:var(--muted);margin-top:2px">📅 ${new Date(d.added_at).toLocaleDateString('es-UY',{day:'2-digit',month:'2-digit',year:'2-digit'})}</div>`:''}
           <div class="disk-meta" style="flex-wrap:wrap;gap:3px">${genTag(d)}<span class="track-count">${d.tracks.length} tr</span></div>
