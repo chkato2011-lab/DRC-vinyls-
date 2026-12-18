@@ -406,7 +406,10 @@ header .nav-backup{margin-left:0;padding:0}
   /* Táctil: botones cómodos y sin zoom automático en iOS */
   .btn{min-height:40px} .btn-sm{min-height:36px}
   .filter-select,.search-input{min-height:44px}
-  .form-input,.form-textarea,.search-input,.filter-select,.auth-input,.checklist-add input{font-size:16px}
+  .form-input,.form-textarea,.auth-input,.checklist-add input{font-size:16px}
+  .filter-select,.search-input{font-size:14px}
+  /* iPhone: 16px evita el zoom automático al tocar un campo */
+  @supports (-webkit-touch-callout:none){.filter-select,.search-input{font-size:16px}}
 }
 
 </style>
