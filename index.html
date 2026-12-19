@@ -140,7 +140,9 @@ main{max-width:1400px;margin:0 auto;padding:2rem}
 .tracks-table tr.drag-over-tr{border-top:3px solid #38bdf8 !important}
 .tracks-table tr.dragging{opacity:.35}
 .tracks-table tr.row-random td{background:rgba(234,179,8,.12)}
-.disk-card.row-random{outline:3px solid var(--accent2) !important;background:rgba(234,179,8,.1) !important}
+.disk-card.row-random{outline:3px solid var(--accent2) !important;background-image:linear-gradient(rgba(234,179,8,.22),rgba(234,179,8,.22)) !important}
+.disk-card.row-random .disk-cover{position:relative}
+.disk-card.row-random .disk-cover::after{content:'';position:absolute;inset:0;background:rgba(234,179,8,.18);pointer-events:none}
 tr[data-id].row-random td{background:rgba(234,179,8,.1) !important}
 .track-num{font-family:var(--mono);font-size:.65rem;color:var(--muted);width:30px}
 .track-artist{color:var(--muted);font-size:.78rem;margin-top:2px;font-family:var(--mono)}
@@ -498,6 +500,9 @@ header .nav-backup{margin-left:0;padding:0}
 /* Barras de selección: los botones saltan de línea y siguen el estilo del sistema */
 #disco-batch-bar>div{flex-wrap:wrap}
 #disco-batch-bar,#detail-batch-bar,#batch-bar,#pl-batch-bar{border-radius:12px !important}
+
+/* Aleatorio: la fila completa se sombrea de amarillo (también en la lista del celular) */
+tr[data-id].row-random{background:rgba(234,179,8,.16);outline:2px solid var(--accent2);outline-offset:-2px}
 
 </style>
 </head>
