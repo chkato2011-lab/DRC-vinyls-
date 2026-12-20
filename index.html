@@ -504,6 +504,86 @@ header .nav-backup{margin-left:0;padding:0}
 /* Aleatorio: la fila completa se sombrea de amarillo (también en la lista del celular) */
 tr[data-id].row-random{background:rgba(234,179,8,.16);outline:2px solid var(--accent2);outline-offset:-2px}
 
+/* ══════════ DISC · Fase 3 — Tracks y Playlists ══════════ */
+.tk-mobile-meta{display:none}
+.tk-cover>div{border-radius:4px !important}
+/* Aleatorio en Tracks: la fila completa se sombrea de amarillo */
+#all-tracks-body tr.row-random{background:rgba(234,179,8,.16);outline:2px solid var(--accent2);outline-offset:-2px}
+#batch-bar div,#pl-batch-bar div{flex-wrap:wrap}
+
+/* Tarjetas de playlists */
+#playlist-grid.playlist-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:1.25rem}
+.pl-card{position:relative;display:flex;flex-direction:column;background:var(--card);border-radius:12px;padding:.8rem;cursor:pointer;transition:background .2s,transform .2s}
+.pl-card:hover{background:var(--surface);transform:translateY(-3px)}
+.pl-cover{width:100%;aspect-ratio:1;border-radius:8px;overflow:hidden;background:var(--surface);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+.pl-cover.mosaic{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr}
+.pl-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.pl-card-info{margin-top:.75rem;min-width:0}
+.pl-card-name{font-family:var(--sans);font-weight:700;font-size:1rem;line-height:1.25;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.pl-card-sub{font-size:.78rem;color:var(--muted);margin-top:.2rem}
+.pl-card-actions{display:flex;gap:.4rem;justify-content:flex-end;margin-top:auto;padding-top:.6rem}
+.pl-card-actions .btn{background:var(--surface);border-color:transparent;padding:.3rem .8rem;min-height:36px}
+.pl-card-actions .btn-danger{color:#ff6b6b}
+
+@media(max-width:768px){
+  #playlist-grid.playlist-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem}
+  .pl-card{padding:.6rem}
+  .pl-detail-title{font-size:2.3rem}
+  #pl-tracks-table{min-width:0 !important}  /* antes: 700px fijos, las filas quedaban fuera de pantalla */
+  #pl-sort-select{font-size:14px !important;min-height:40px}
+  @supports (-webkit-touch-callout:none){#pl-sort-select{font-size:16px !important}}
+
+  /* Tracks y detalle de playlist: filas en lugar de columnas */
+  :is(#view-tracks,#view-pl-detail) .tracks-table,
+  :is(#view-tracks,#view-pl-detail) .tracks-table thead,
+  :is(#view-tracks,#view-pl-detail) .tracks-table tbody{display:block;width:100%}
+
+  /* El encabezado pasa a ser una barra de orden (cada título sigue siendo tocable) */
+  :is(#view-tracks,#view-pl-detail) .tracks-table thead tr{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;padding:.2rem 0 .8rem}
+  :is(#view-tracks,#view-pl-detail) .tracks-table thead th{display:none;border:0}
+  #view-tracks .tracks-table thead th:first-child,
+  #view-pl-detail .tracks-table thead th:nth-child(2),
+  :is(#view-tracks,#view-pl-detail) .tracks-table thead th[onclick]{display:inline-flex;align-items:center;width:auto !important;padding:.45rem .85rem;border:1px solid var(--border-strong);border-radius:999px;font-size:.68rem;letter-spacing:.08em;background:transparent}
+  :is(#view-tracks,#view-pl-detail) .tracks-table thead th.sort-asc,
+  :is(#view-tracks,#view-pl-detail) .tracks-table thead th.sort-desc{border-color:var(--accent);color:var(--accent)}
+
+  /* Datos de cada track dentro de la fila */
+  .tk-mobile-meta{display:block;margin-top:.15rem;font-weight:400}
+  .tm-artist{font-size:.85rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .tm-disc{font-size:.74rem;color:var(--muted);margin-top:.1rem;line-height:1.4}
+  .tm-pos{display:inline-block;min-width:1.6em;margin-right:.35rem;font-family:var(--mono)}
+  .tm-discname{color:var(--accent);cursor:pointer}
+  .tm-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:.4rem}
+  .tm-tags:empty{display:none}
+  .tm-int{margin-top:.45rem}
+  :is(#view-tracks,#view-pl-detail) .yt-link{padding:.4rem .7rem;border-radius:8px}
+  :is(#view-tracks,#view-pl-detail) .tracks-table .btn-sm{min-height:36px;padding:.3rem .7rem}
+
+  /* TRACKS */
+  #view-tracks .tracks-table tbody tr{display:grid;grid-template-columns:24px 52px minmax(0,1fr) auto;column-gap:.7rem;align-items:start;padding:.75rem .4rem;border-bottom:1px solid var(--border)}
+  #view-tracks .tracks-table tbody tr.row-selected{background:rgba(56,189,248,.07)}
+  #view-tracks .tracks-table tbody td{display:none;border:0;padding:0;background:transparent !important;width:auto !important;min-width:0}
+  #view-tracks .tracks-table tbody td.tk-chk{display:block;grid-column:1;grid-row:1/span 2;align-self:center}
+  #view-tracks .tracks-table tbody td.tk-cover{display:block;grid-column:2;grid-row:1/span 2}
+  #view-tracks .tracks-table tbody td.tk-cover>div{width:52px !important;height:52px !important;border-radius:8px !important}
+  #view-tracks .tracks-table tbody td.tk-main{display:block;grid-column:3;grid-row:1/span 2;font-size:.95rem;font-weight:600}
+  #view-tracks .tracks-table tbody td.tk-yt{display:block;grid-column:4;grid-row:1}
+  #view-tracks .tracks-table tbody td.tk-act{display:flex;grid-column:4;grid-row:2}
+
+  /* DETALLE DE PLAYLIST */
+  #view-pl-detail .tracks-table tbody tr{display:grid;grid-template-columns:16px 24px 52px minmax(0,1fr) auto;column-gap:.6rem;align-items:start;padding:.75rem .3rem;border-bottom:1px solid var(--border)}
+  #view-pl-detail .tracks-table tbody tr.row-selected{background:rgba(56,189,248,.07)}
+  #view-pl-detail .tracks-table tbody td{display:none;border:0;padding:0;background:transparent !important;width:auto !important;min-width:0}
+  #view-pl-detail .tracks-table tbody td.pd-handle{display:block;grid-column:1;grid-row:1/span 2;align-self:center;padding:0 !important;font-size:1rem}
+  #view-pl-detail .tracks-table tbody td.pd-chk{display:block;grid-column:2;grid-row:1/span 2;align-self:center}
+  #view-pl-detail .tracks-table tbody td.pd-cover{display:block;grid-column:3;grid-row:1/span 2}
+  #view-pl-detail .tracks-table tbody td.pd-cover img{width:52px !important;height:52px !important;border-radius:8px !important}
+  #view-pl-detail .tracks-table tbody td.pd-cover .mini-vinyl{width:44px !important;height:44px !important}
+  #view-pl-detail .tracks-table tbody td.pd-main{display:block;grid-column:4;grid-row:1/span 2;font-size:.95rem}
+  #view-pl-detail .tracks-table tbody td.pd-yt{display:block;grid-column:5;grid-row:1}
+  #view-pl-detail .tracks-table tbody td.pd-act{display:flex;flex-direction:column;gap:4px;grid-column:5;grid-row:2}
+}
+
 </style>
 </head>
 <body>
@@ -2400,23 +2480,24 @@ function renderAllTracks(){
     const tgens=Array.isArray(t.genero)?t.genero:[t.genero].filter(Boolean);
     const tsubs=Array.isArray(t.subgenero)?t.subgenero:[t.subgenero].filter(Boolean);
     const sel=selectedTracks.has(t._disco.id+'_'+t.id);
+    const pos=numToVinylPos(t.position||(()=>{const idx=t._disco.tracks?.findIndex(x=>x.id===t.id);return idx>=0?String(idx+1).padStart(2,'0'):''})());
     return `<tr class="${sel?'row-selected':''}" onclick="toggleTrackRowSelect('${t._disco.id}','${t.id}',event)">
-      <td onclick="event.stopPropagation()"><input type="checkbox" ${sel?'checked':''} style="accent-color:var(--blue);cursor:pointer" onchange="toggleTrackRowSelect('${t._disco.id}','${t.id}',{target:this})"></td>
-      <td style="font-family:var(--mono);font-size:.68rem;color:var(--muted);white-space:nowrap;padding:0 4px">${numToVinylPos(t.position||(()=>{const idx=t._disco.tracks?.findIndex(x=>x.id===t.id);return idx>=0?String(idx+1).padStart(2,'0'):''})())}</td>
-      <td onclick="event.stopPropagation();openDisco('${t._disco.id}')" style="cursor:pointer;padding:3px">
+      <td class="tk-chk" onclick="event.stopPropagation()"><input type="checkbox" ${sel?'checked':''} style="accent-color:var(--blue);cursor:pointer" onchange="toggleTrackRowSelect('${t._disco.id}','${t.id}',{target:this})"></td>
+      <td class="tk-pos" style="font-family:var(--mono);font-size:.68rem;color:var(--muted);white-space:nowrap;padding:0 4px">${pos}</td>
+      <td class="tk-cover" onclick="event.stopPropagation();openDisco('${t._disco.id}')" style="cursor:pointer;padding:3px">
         <div style="width:30px;height:30px;border-radius:1px;overflow:hidden;background:var(--bg3)">
           ${t._disco.cover?`<img src="${t._disco.cover}" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:cover">`:`<div style="width:100%;height:100%;display:flex;align-items:center;justify-content:center;color:var(--border);font-size:8px">◼</div>`}
         </div>
       </td>
-      <td>${t.youtube?`<a class="yt-link" href="${t.youtube}" target="_blank" onclick="event.stopPropagation()">▶</a>`:'<span style="color:var(--border)">—</span>'}</td>
-      <td><div>${t.nombre}</div>${t.comentario?`<div style="font-family:var(--mono);font-size:.6rem;color:var(--muted)">💬 ${t.comentario}</div>`:''}</td>
-      <td><div class="track-artist">${t.artista}</div></td>
-      <td><div style="cursor:pointer;color:var(--accent);font-size:.82rem" onclick="event.stopPropagation();openDisco('${t._disco.id}')">${t._disco.nombre}</div></td>
-      <td><span style="font-family:var(--mono);font-size:.7rem;color:var(--muted)">${t._disco.sello||'—'}</span></td>
-      <td>${tgens.map(g=>`<span class="tag" style="color:#e03030;border-color:#e03030">${g}</span>`).join(' ')}</td>
-      <td>${(t.destaque||[]).map(d=>`<span class="destaque-tag">${d}</span>`).join(' ')}</td>
-      <td>${renderDots(t.intensidad)}</td>
-      <td onclick="event.stopPropagation()" style="display:flex;gap:4px"><button class="btn btn-sm" onclick="editTrack('${t._disco.id}','${t.id}')">✎</button></td>
+      <td class="tk-yt">${t.youtube?`<a class="yt-link" href="${t.youtube}" target="_blank" onclick="event.stopPropagation()">▶</a>`:'<span style="color:var(--border)">—</span>'}</td>
+      <td class="tk-main"><div>${t.nombre}</div>${t.comentario?`<div style="font-family:var(--mono);font-size:.6rem;color:var(--muted)">💬 ${t.comentario}</div>`:''}<div class="tk-mobile-meta"><div class="tm-artist">${t.artista}</div><div class="tm-disc"><span class="tm-pos">${pos}</span><span class="tm-discname" onclick="event.stopPropagation();openDisco('${t._disco.id}')">${t._disco.nombre}</span>${t._disco.sello?`<span class="tm-sello"> · ${t._disco.sello}</span>`:''}</div><div class="tm-tags">${tgens.map(g=>`<span class="tag" style="color:#e03030;border-color:#e03030">${g}</span>`).join('')}${(t.destaque||[]).map(d=>`<span class="destaque-tag">${d}</span>`).join('')}</div><div class="tm-int">${renderDots(t.intensidad)}</div></div></td>
+      <td class="tk-artist"><div class="track-artist">${t.artista}</div></td>
+      <td class="tk-disc"><div style="cursor:pointer;color:var(--accent);font-size:.82rem" onclick="event.stopPropagation();openDisco('${t._disco.id}')">${t._disco.nombre}</div></td>
+      <td class="tk-sello"><span style="font-family:var(--mono);font-size:.7rem;color:var(--muted)">${t._disco.sello||'—'}</span></td>
+      <td class="tk-gens">${tgens.map(g=>`<span class="tag" style="color:#e03030;border-color:#e03030">${g}</span>`).join(' ')}</td>
+      <td class="tk-tags">${(t.destaque||[]).map(d=>`<span class="destaque-tag">${d}</span>`).join(' ')}</td>
+      <td class="tk-int">${renderDots(t.intensidad)}</td>
+      <td class="tk-act" onclick="event.stopPropagation()" style="display:flex;gap:4px"><button class="btn btn-sm" onclick="editTrack('${t._disco.id}','${t.id}')">✎</button></td>
     </tr>`;
   }).join('');
   updateBatchBar();
@@ -2550,18 +2631,24 @@ function renderPlaylists(){
   em.style.display='none';
   const sortedPlaylists = [...state.playlists].reverse();
   grid.innerHTML=sortedPlaylists.map(pl=>{
-    let coverHtml='<div class="mini-vinyl" style="width:28px;height:28px;box-shadow:0 0 0 3px #111,0 0 0 5px #222"></div>';
+    const covers=[];
     for(const ref of pl.tracks){
       const d=state.discos.find(x=>x.id===ref.discoId);
-      if(d&&d.cover){coverHtml=`<img src="${d.cover}" referrerpolicy="no-referrer" style="width:100%;height:100%;object-fit:cover">`;break;}
+      if(d&&d.cover&&!covers.includes(d.cover)){covers.push(d.cover);if(covers.length===4)break;}
     }
-    return `<div class="pl-track-row" style="cursor:pointer" onclick="openPlaylist('${pl.id}')">
-      <div class="pl-track-thumb">${coverHtml}</div>
-      <div class="pl-track-info">
-        <div class="pl-track-name" style="font-family:var(--display);font-size:1.05rem;letter-spacing:2px">${pl.nombre}</div>
-        <div class="pl-track-sub">${pl.tracks.length} track${pl.tracks.length!==1?'s':''}</div>
+    const img=u=>`<img src="${u}" referrerpolicy="no-referrer" alt="">`;
+    const coverHtml=covers.length>=4
+      ? `<div class="pl-cover mosaic">${covers.map(img).join('')}</div>`
+      : covers.length
+        ? `<div class="pl-cover">${img(covers[0])}</div>`
+        : `<div class="pl-cover"><div class="mini-vinyl" style="width:44px;height:44px;box-shadow:0 0 0 4px #111,0 0 0 7px #222"></div></div>`;
+    return `<div class="pl-card" onclick="openPlaylist('${pl.id}')">
+      ${coverHtml}
+      <div class="pl-card-info">
+        <div class="pl-card-name">${pl.nombre}</div>
+        <div class="pl-card-sub">${pl.tracks.length} track${pl.tracks.length!==1?'s':''}</div>
       </div>
-      <div style="display:flex;gap:4px;flex-shrink:0" onclick="event.stopPropagation()">
+      <div class="pl-card-actions" onclick="event.stopPropagation()">
         <button class="btn btn-sm" onclick="openModalPlaylist('${pl.id}')">✎</button>
         <button class="btn btn-sm btn-danger" onclick="deletePlaylistById('${pl.id}')">✕</button>
       </div>
@@ -2632,19 +2719,19 @@ function renderPlDetail(pl){
     const trackIdxInDisco=disco.tracks.findIndex(t=>t.id===track.id);
     const pos=track.position||(trackIdxInDisco>=0?String(trackIdxInDisco+1).padStart(2,'0'):'');
     return `<tr class="${sel?'row-selected':''}" draggable="true" ondragstart="plDragStart(event,${i})" ondragover="plDragOver(event,${i})" ondrop="plDrop(event,${i})" ondragleave="plDragLeave(event)">
-      <td style="color:var(--border);font-size:1.1rem;padding:0 6px;cursor:grab;user-select:none" title="Arrastrar">⠿</td>
-      <td><input type="checkbox" ${sel?'checked':''} style="accent-color:var(--blue);cursor:pointer" onchange="togglePlTrack(${i},this)"></td>
-      <td onclick="openDisco('${disco.id}')" style="cursor:pointer" title="Ver disco">${disco.cover?`<img src="${disco.cover}" referrerpolicy="no-referrer" style="width:34px;height:34px;object-fit:cover;border-radius:1px">`:'<div class="mini-vinyl" style="width:28px;height:28px;box-shadow:0 0 0 2px #111,0 0 0 4px #222"></div>'}</td>
-      <td style="font-family:var(--mono);font-size:.7rem;color:var(--muted);white-space:nowrap">${pos}</td>
-      <td>${track.youtube?`<a class="yt-link" href="${track.youtube}" target="_blank" onclick="event.stopPropagation()">▶</a>`:'<span style="color:var(--border)">—</span>'}</td>
-      <td style="font-weight:600">${track.nombre}</td>
-      <td style="color:var(--muted);font-size:.82rem">${track.artista||'—'}</td>
-      <td style="color:var(--muted);font-size:.82rem">${disco.nombre}</td>
-      <td style="color:var(--muted);font-size:.82rem">${disco.sello||'—'}</td>
-      <td style="font-size:.82rem">${genres.join('/')||'—'}</td>
-      <td>${dests.map(d=>`<span class="destaque-tag">${d}</span>`).join(' ')||'—'}</td>
-      <td>${renderDots(track.intensidad)}</td>
-      <td onclick="event.stopPropagation()"><button class="btn btn-sm btn-danger" onclick="removeFromPlaylist(${i})">✕</button></td>
+      <td class="pd-handle" style="color:var(--border);font-size:1.1rem;padding:0 6px;cursor:grab;user-select:none" title="Arrastrar">⠿</td>
+      <td class="pd-chk"><input type="checkbox" ${sel?'checked':''} style="accent-color:var(--blue);cursor:pointer" onchange="togglePlTrack(${i},this)"></td>
+      <td class="pd-cover" onclick="openDisco('${disco.id}')" style="cursor:pointer" title="Ver disco">${disco.cover?`<img src="${disco.cover}" referrerpolicy="no-referrer" style="width:34px;height:34px;object-fit:cover;border-radius:1px">`:'<div class="mini-vinyl" style="width:28px;height:28px;box-shadow:0 0 0 2px #111,0 0 0 4px #222"></div>'}</td>
+      <td class="pd-pos" style="font-family:var(--mono);font-size:.7rem;color:var(--muted);white-space:nowrap">${pos}</td>
+      <td class="pd-yt">${track.youtube?`<a class="yt-link" href="${track.youtube}" target="_blank" onclick="event.stopPropagation()">▶</a>`:'<span style="color:var(--border)">—</span>'}</td>
+      <td class="pd-main" style="font-weight:600">${track.nombre}<div class="tk-mobile-meta"><div class="tm-artist">${track.artista||'—'}</div><div class="tm-disc"><span class="tm-pos">${pos}</span><span class="tm-discname" onclick="event.stopPropagation();openDisco('${disco.id}')">${disco.nombre}</span>${disco.sello?`<span class="tm-sello"> · ${disco.sello}</span>`:''}</div><div class="tm-tags">${genres.map(g=>`<span class="tag" style="color:#e03030;border-color:#e03030">${g}</span>`).join('')}${dests.map(d=>`<span class="destaque-tag">${d}</span>`).join('')}</div><div class="tm-int">${renderDots(track.intensidad)}</div></div></td>
+      <td class="pd-artist" style="color:var(--muted);font-size:.82rem">${track.artista||'—'}</td>
+      <td class="pd-disc" style="color:var(--muted);font-size:.82rem">${disco.nombre}</td>
+      <td class="pd-sello" style="color:var(--muted);font-size:.82rem">${disco.sello||'—'}</td>
+      <td class="pd-gens" style="font-size:.82rem">${genres.join('/')||'—'}</td>
+      <td class="pd-tags">${dests.map(d=>`<span class="destaque-tag">${d}</span>`).join(' ')||'—'}</td>
+      <td class="pd-int">${renderDots(track.intensidad)}</td>
+      <td class="pd-act" onclick="event.stopPropagation()"><button class="btn btn-sm" onclick="editTrack('${disco.id}','${track.id}')" title="Editar track">✎</button> <button class="btn btn-sm btn-danger" onclick="removeFromPlaylist(${i})">✕</button></td>
     </tr>`;
   }).join('');
   updatePlBatchBar(pl);
